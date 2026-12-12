@@ -41,6 +41,10 @@ Image: `ghcr.io/uekala/filen-webdav` (amd64 und arm64), Tags `latest` und die Ve
 
 Nach jeder Änderung an `data/options.json` den Container neu starten (`docker compose restart`).
 
+Das Image prüft seit 0.5.5 selbst, ob der WebDAV-Server antwortet (`HEALTHCHECK` alle 60 Sekunden, nach drei
+Fehlschlägen „unhealthy“); in der Compose-Datei und in der Unraid-Vorlage ist dafür nichts einzutragen.
+`docker inspect -f '{{.State.Health.Status}}' filen-webdav` zeigt den Zustand.
+
 **Unraid:** entweder mit dem Plugin „Docker Compose Manager“ wie oben, oder als einzelner Container mit dem
 Repository `ghcr.io/uekala/filen-webdav`, den Pfaden `/data` und `/share/filen_webdav` (z. B. unter
 `/mnt/user/appdata/filen-webdav/`), Port 8080 und den Variablen unten.

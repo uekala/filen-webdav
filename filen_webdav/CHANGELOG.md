@@ -1,5 +1,12 @@
 # Änderungen
 
+## 0.5.5
+
+- Das Image bringt eine Container-Prüfung mit (`HEALTHCHECK`): Alle 60 Sekunden muss der WebDAV-Server auf Port 8080
+  antworten (401 ohne Anmeldung gilt als gesund). Docker und Unraid zeigen den Container damit als „healthy“ oder
+  „unhealthy“, nach drei Fehlschlägen hintereinander. Die ersten zwei Minuten nach dem Start zählen nicht, weil
+  vorher die Anmeldung bei Filen geprüft wird.
+
 ## 0.5.4
 
 - Fotosortierung im Modus `kopieren`: Fotos, die früher wegen eines gleichnamigen Fotos als `name_1.jpg` o. ä.
