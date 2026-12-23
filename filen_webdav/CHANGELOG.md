@@ -1,5 +1,11 @@
 # Änderungen
 
+## 0.5.6
+
+- rclone 1.76.1 statt 1.76.0: behebt im Filen-Backend beschädigte Dateien, wenn ein Teil beim Hochladen wiederholt
+  werden musste, und bringt ein neueres Alpine mit. Damit sind bekannte Lücken in OpenSSL und zlib geschlossen.
+- rclone behandelt Filen jetzt als Speicher, der Groß- und Kleinschreibung in Namen nicht unterscheidet.
+
 ## 0.5.5
 
 - Das Image bringt eine Container-Prüfung mit (`HEALTHCHECK`): Alle 60 Sekunden muss der WebDAV-Server auf Port 8080
