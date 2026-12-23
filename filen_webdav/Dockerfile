@@ -1,5 +1,5 @@
 # Offizielles rclone-Image (Alpine, Multi-Arch). Filen ist ab rclone 1.73 ein eigenes Backend.
-ARG RCLONE_VERSION=1.76.0
+ARG RCLONE_VERSION=1.76.1
 FROM rclone/rclone:${RCLONE_VERSION}
 
 # python3 + exiftool für die Fotosortierung, tzdata für die Ortszeit
